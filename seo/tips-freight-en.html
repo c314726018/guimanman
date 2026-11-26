@@ -37,21 +37,41 @@
 <link rel="alternate" hreflang="he" href="https://c314726018.github.io/guimanman/he.html">
 <link rel="alternate" hreflang="zh" href="https://c314726018.github.io/guimanman/">
 <link rel="alternate" hreflang="x-default" href="https://c314726018.github.io/guimanman/">
-<style>body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;color:#313131;line-height:1.7;background:#f6f7f8}
-header{background:#fff;color:#313131;padding:36px 20px;text-align:center;border-bottom:1px solid #eceef0}
-header h1{font-size:28px;margin:0 0 8px;color:#1a9a5c}header p{color:#6b7280;max-width:640px;margin:8px auto}
-.wrap{max-width:880px;margin:0 auto;padding:36px 20px}
+<style>:root{
+  /* HIG token：桌面网页=macOS 规则（28pt 点击/6pt 控件圆角/13px 基线/高密度）｜≤600px 切 iOS 规则（44pt/大留白） */
+  --bg:#f6f7f8; --surface:#fff; --border:#eceef0; --border-strong:#dcdfe3;
+  --text:#313131; --text-2:#5f6670; --text-3:#9aa1a9;
+  --accent:#1a9a5c; --accent-hover:#178550; --accent-press:#12653c;
+  --accent-soft:#e8f6ee; --shadow:0 1px 3px rgba(0,0,0,.08);
+  --hit:28px; --r-btn:6px; --r-card:12px; --fs:13px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#1c1c1e; --surface:#2c2c2e; --border:#3a3a3c; --border-strong:#48484a;
+    --text:#f2f2f7; --text-2:#aeaeb2; --text-3:#8e8e93;
+    --accent:#30d158; --accent-hover:#2ec964; --accent-press:#24a344;
+    --accent-soft:rgba(48,209,88,.16); --shadow:0 1px 3px rgba(0,0,0,.5); }
+}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;font-size:var(--fs);color:var(--text);line-height:1.7;background:var(--bg)}
+header{background:var(--surface);color:var(--text);padding:var(--sp,36px) 20px;text-align:center;border-bottom:1px solid var(--border)}
+header h1{font-size:26px;margin:0 0 8px;color:var(--accent)}header p{color:var(--text-2);max-width:640px;margin:8px auto}
+.wrap{max-width:880px;margin:0 auto;padding:var(--sp,36px) 20px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
-.card{background:#fff;border:1px solid #eceef0;border-radius:14px;padding:20px;transition:box-shadow .15s}
-.card:hover{box-shadow:0 8px 24px rgba(0,0,0,.08)}
-.card b{color:#1a9a5c}.card p{font-size:14px;color:#5f6670;margin:6px 0 0}
-.cta{display:block;width:max-content;margin:36px auto;background:#1a9a5c;color:#fff;padding:15px 40px;border-radius:999px;text-decoration:none;font-size:16px;font-weight:600;box-shadow:0 4px 16px rgba(26,154,92,.35)}
-.cta:hover{background:#178550;box-shadow:0 8px 24px rgba(26,154,92,.45)}
-.faq div{background:#fff;border:1px solid #eceef0;border-radius:12px;padding:16px 20px;margin:12px 0}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-card);padding:var(--sp-5,20px);transition:box-shadow .15s}
+.card:hover{box-shadow:var(--shadow)}
+.card b{color:var(--accent)}.card p{font-size:14px;color:var(--text-2);margin:6px 0 0}
+.cta{display:flex;align-items:center;justify-content:center;width:max-content;margin:36px auto;background:var(--accent);color:#fff;padding:8px 32px;min-height:var(--hit);border-radius:var(--r-btn);text-decoration:none;font-size:16px;font-weight:600;box-shadow:var(--shadow);transition:background .15s,transform .1s}
+.cta:hover{background:var(--accent-hover)}
+.cta:active{background:var(--accent-press);transform:scale(.98)}
+.cta:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.faq div{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-card);padding:16px 20px;margin:12px 0}
 .faq b{display:block;margin-bottom:4px}
-footer{text-align:center;color:#9aa1a9;font-size:13px;padding:28px}
-.langs{font-size:12px;margin-top:10px}.langs a{color:#178550;margin:0 6px;text-decoration:none}
-@media(max-width:600px){header h1{font-size:20px}}
+footer{text-align:center;color:var(--text-3);font-size:13px;padding:28px}
+.langs{font-size:12px;margin-top:10px}.langs a{color:var(--accent);margin:0 6px;text-decoration:none}
+@media(max-width:600px){
+  /* 手机网页 → iOS 规则：44pt 触控、16px 输入防缩放、大留白 */
+  :root{ --hit:44px; --fs:15px; }
+  header h1{font-size:20px}
+}
   article { max-width:760px; margin:0 auto; padding:36px 20px; }
   article h2 { color:#1a9a5c; margin:28px 0 10px; font-size:20px; }
   article p, article li { font-size:15px; color:#313131; }
