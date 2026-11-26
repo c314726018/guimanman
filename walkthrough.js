@@ -132,7 +132,7 @@ async function collectLinks(page) {
   };
   const allLinks = new Set();
 
-  console.log(`\n===== 全站走查（${mode}）=====\n—— 逐页渲染（25 页）——`);
+  console.log(`\n===== 全站走查（${mode}）=====\n—— 逐页渲染（主应用 + 24 SEO 页 + 4 文章页 + 手机端）——`);
 
   // 主应用
   {
@@ -200,6 +200,22 @@ async function collectLinks(page) {
     (await collectLinks(page)).forEach(l2 => allLinks.add(l2.href));
     await checkOverlaps(page, "SEO " + l);
     console.log("  📸 seo-" + l + ".png");
+  }
+
+  // 4 篇内容营销页（文章页）
+  const ARTICLES = ["guide-40hc.html", "guide-40hc-en.html", "tips-freight.html", "tips-freight-en.html"];
+  console.log("\n—— 内容营销页逐页渲染（" + ARTICLES.length + " 篇）——");
+  for (const f of ARTICLES) {
+    const r = await walkPage(page, base + "/seo/" + f, "art-" + f.replace(".html", ""), base);
+    check("文章 " + f + " 无 JS 错误", r.errors.length === 0, r.errors.join(";") || "");
+    check("文章 " + f + " 资源正常", r.badRes.length === 0 && r.failed.length === 0, (r.badRes.concat(r.failed)).join(",") || "");
+    const h1 = await page.textContent("h1").catch(() => "");
+    check("文章 " + f + " 有 H1", h1 && h1.trim().length > 5, (h1 || "").trim().slice(0, 40));
+    const cta = await page.getAttribute(".a-cta", "href").catch(() => null);
+    check("文章 " + f + " CTA 存在", !!cta, cta || "");
+    (await collectLinks(page)).forEach(l2 => allLinks.add(l2.href));
+    await checkOverlaps(page, "文章 " + f, 260);
+    console.log("  📸 art-" + f.replace(".html", "") + ".png");
   }
 
   // 全站链接 HTTP 校验

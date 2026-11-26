@@ -238,7 +238,7 @@ footer{text-align:center;color:var(--text-3);font-size:13px;padding:28px}
 }`;
 
 const ALL_PAGES = PAGES.concat(EXTRA_PAGES);
-let hreflang = ALL_PAGES.map(p => `<link rel="alternate" hreflang="${p.lang}" href="${BASE}/${p.file}">`).join("\n");
+let hreflang = ALL_PAGES.map(p => `<link rel="alternate" hreflang="${p.lang}" href="${BASE}/seo/${p.file}">`).join("\n");
 hreflang += `\n<link rel="alternate" hreflang="zh" href="${BASE}/">\n<link rel="alternate" hreflang="x-default" href="${BASE}/">`;
 
 for (const p of ALL_PAGES) {
@@ -404,6 +404,7 @@ for (const art of CONTENTS) {
 <meta property="og:title" content="${art.title}">
 <meta property="og:description" content="${art.desc}">
 <meta property="og:image" content="${BASE}/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E📦%3C/text%3E%3C/svg%3E">
 <link rel="alternate" hreflang="${art.lang}" href="${BASE}/seo/${art.file}">
 ${hreflang}
 <style>${style}
@@ -434,7 +435,6 @@ fs.writeFileSync(path.join(__dirname, "seo", "sitemap.xml"),
   sitemap.replace("</urlset>", artUrls + "\n</urlset>"));
 console.log("sitemap 含文章页");
 
-fs.writeFileSync(path.join(__dirname, "seo", "sitemap.xml"), sitemap);
 fs.writeFileSync(path.join(__dirname, "seo", "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${BASE}/seo/sitemap.xml\n`);
 console.log("生成 seo/sitemap.xml + seo/robots.txt");
 console.log("完成");
